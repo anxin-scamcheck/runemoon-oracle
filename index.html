@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runemoon Oracle 玄日小籤｜免費塔羅抽牌・生命靈數・夢境解析・每日運勢</title>
+<meta name="description" content="Runemoon Oracle 玄日小籤：免費線上塔羅抽牌、今日籤詩、生命靈數計算、夢境解析與星座每日運勢，不用註冊、不限次數。">
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;background:#14102a;color:#f3efff;margin:0}main{max-width:760px;margin:auto;padding:20px}h1{font-size:2rem}.card{background:#221a45;border:1px solid #4a3a8a;border-radius:16px;padding:18px;margin:16px 0}button{background:#f5c451;color:#241a00;border:0;border-radius:999px;padding:10px 20px;font-size:1rem;cursor:pointer}input,select{padding:10px;border-radius:10px;border:1px solid #6b57b8;background:#171233;color:#fff;font-size:1rem}.result{white-space:pre-wrap;line-height:1.8;margin-top:12px}.small{color:#bdb2e8;font-size:.9rem;line-height:1.7}</style></head>
+<body><main>
+<h1>🔮 Runemoon Oracle 玄日小籤</h1><p>每天一分鐘，抽一張牌、看一支籤。免費、不用註冊、不限次數。</p>
+
+<section class="card"><h2>🃏 塔羅抽一張</h2><p class="small">在心裡想一個問題，點按鈕抽牌（22 張大阿爾克納，正逆位隨機）。</p>
+<button onclick="drawTarot()">抽牌</button><div class="result" id="tarot"></div></section>
+
+<section class="card"><h2>🎋 今日籤詩</h2><p class="small">依日期產生，同一天同一支籤，適合分享給朋友。</p>
+<button onclick="dailyFortune()">看今日籤</button><div class="result" id="fortune"></div></section>
+
+<section class="card"><h2>🔢 生命靈數</h2><input type="date" id="bday"> <button onclick="lifeNumber()">計算</button>
+<div class="result" id="life"></div></section>
+
+<section class="card"><h2>🌙 夢境解析</h2><input id="dream" placeholder="輸入夢到的東西，如：蛇、掉牙、考試"> <button onclick="dreamSearch()">查詢</button>
+<div class="result" id="dreamR"></div></section>
+
+<section class="card"><h2>⭐ 星座今日運勢</h2><select id="sign"></select> <button onclick="signLuck()">查看</button>
+<div class="result" id="signR"></div></section>
+
+<p class="small">本站內容屬傳統文化與娛樂性質，結果僅供參考與自我反思，不能取代醫療、財務、法律等專業建議，也請勿用於重大人生決定。若感到持續焦慮或低落，請尋求專業協助。</p>
+<p class="small">喜歡的話，歡迎把結果分享給朋友。廣告與贊助連結（未來啟用時會清楚標示）。</p>
+</main>
+<script>
+const TAROT=[["愚者","新的開始、冒險、保持好奇"],["魔術師","行動力與資源俱足，把想法落地"],["女祭司","傾聽直覺，答案在安靜處"],["皇后","滋養與豐盛，照顧好自己"],["皇帝","建立秩序與界線"],["教皇","尋求傳統智慧或前輩建議"],["戀人","選擇與價值觀的對齊"],["戰車","意志堅定，往前衝"],["力量","溫柔而堅定，以柔克剛"],["隱者","獨處沉澱，向內找答案"],["命運之輪","轉機將至，順勢而為"],["正義","公平與因果，誠實面對"],["倒吊人","換個角度看，暫停也是前進"],["死神","結束與重生，放下舊的"],["節制","平衡與耐心，慢慢來"],["惡魔","留意執著與誘惑"],["高塔","突發變化，打破重建"],["星星","希望與療癒，值得期待"],["月亮","不安與幻象，先別急著下結論"],["太陽","明朗與活力，好消息"],["審判","覺醒與召喚，做出決定"],["世界","圓滿完成，邁向下一階段"]];
+function drawTarot(){const i=Math.floor(Math.random()*22),rev=Math.random()<.35;const[n,m]=TAROT[i];
+document.getElementById('tarot').textContent=`你抽到：${n}${rev?'（逆位）':'（正位）'}\n${rev?'逆位提醒：這股能量目前受阻或過頭，'+m+'——先調整節奏，別硬衝。':m+'。'}\n（娛樂參考，決定還是你自己做。）`;}
+const FORTUNES=[["上上籤","雲開見月","困擾已久的事出現轉機，適合主動出擊。"],["上籤","順水行舟","借力使力，跟對的人合作事半功倍。"],["中上籤","穩中求進","不求快，求穩；今天適合整理與規劃。"],["中籤","守得雲開","先守後攻，耐心等待時機。"],["中下籤","謹言慎行","今天少說多聽，重要決定延後一天。"],["下籤","韜光養晦","低調沉澱，補充能量，明天再戰。"]];
+function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function dailyFortune(){const d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();const f=FORTUNES[seed(key)%FORTUNES.length];
+document.getElementById('fortune').textContent=`${key} 今日籤：${f[0]}「${f[1]}」\n${f[2]}`;}
+const LIFE={1:"領導者：獨立、有開創力，留意別太獨斷。",2:"協調者：敏感細膩、善合作，留意優柔寡斷。",3:"表達者：創意與社交強，留意三分鐘熱度。",4:"建造者：務實穩定，留意過度固執。",5:"冒險者：愛自由與變化，留意缺乏耐心。",6:"照顧者：重情重義，留意過度操心。",7:"思考者：分析與直覺強，留意想太多。",8:"成就者：目標導向，留意工作生活平衡。",9:"理想者：博愛有格局，留意情緒起伏。",11:"直覺型卓越數：感受力強，適合啟發他人。",22:"實踐型卓越數：把大夢想落地的能力。",33:"療癒型卓越數：溫暖包容，適合陪伴他人。"};
+function lifeNumber(){const v=document.getElementById('bday').value;if(!v)return;let s=v.replaceAll('-','').split('').reduce((a,c)=>a+ +c,0);
+while(s>9&&![11,22,33].includes(s))s=String(s).split('').reduce((a,c)=>a+ +c,0);
+document.getElementById('life').textContent=`你的生命靈數是 ${s} 號人\n${LIFE[s]}`;}
+const DREAMS={"蛇":"傳統說法與財運、轉變有關，也可能只是近期壓力或對某事的警覺。","掉牙":"常見於焦慮夢，多與形象、在意他人眼光或失控感有關。","考試":"多半是現實壓力的投射，提醒你準備與休息並重。","飛":"象徵自由與突破，也可能反映想逃離現況。","水":"與情緒狀態有關：清澈多主平順，混濁多主煩心。","錢":"與安全感、價值感有關，不必然是財運預兆。","死":"傳統視為結束與重生，多與人生階段轉換有關。","懷孕":"多象徵新計畫、新階段的孕育。","結婚":"與承諾、關係或人生新階段的思考有關。","迷路":"反映方向感不足或選擇困難，適合停下來整理。","追趕":"常見壓力夢，代表有事一直追著你跑，先處理最急的一件。","貓":"與獨立、直覺或親密關係有關。","狗":"多與忠誠、友誼與信任有關。","火":"與熱情、憤怒或需要被注意的情緒有關。","雨":"情緒的釋放，雨後常象徵轉晴。","牙齒":"同掉牙，多與形象與焦慮有關。","頭髮":"與形象、力量感或煩惱有關。","房子":"象徵自我與內心狀態，房間多代表不同面向。","車":"與人生方向、掌控感有關。","鬼":"多為壓力或未解情緒的投射，先照顧睡眠品質。"};
+function dreamSearch(){const q=document.getElementById('dream').value.trim();const k=Object.keys(DREAMS).find(k=>q.includes(k));
+document.getElementById('dreamR').textContent=k?`夢到「${k}」：${DREAMS[k]}\n（傳統說法與心理投射並陳，僅供參考。）`:"這個夢境我們還沒收錄。換個關鍵字試試，如：蛇、掉牙、考試、飛、水。";}
+const SIGNS=["牡羊座","金牛座","雙子座","巨蟹座","獅子座","處女座","天秤座","天蠍座","射手座","魔羯座","水瓶座","雙魚座"];
+const sel=document.getElementById('sign');SIGNS.forEach(s=>{const o=document.createElement('option');o.textContent=s;sel.appendChild(o)});
+function signLuck(){const d=new Date(),key=d.toDateString()+sel.value;const h=seed(key);
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+document.getElementById('signR').textContent=`${sel.value} 今日運勢\n整體 ${stars(h%5+1)}　感情 ${stars((h>>3)%5+1)}　工作 ${stars((h>>6)%5+1)}　財運 ${stars((h>>9)%5+1)}\n幸運色：${["霧藍","奶油黃","薄荷綠","玫瑰粉","薰衣草紫","暖橘"][h%6]}　幸運數字：${h%9+1}`;}
+</script></body></html>
