@@ -3,15 +3,15 @@
 <meta name="description" content="Runemoon Oracle 玄日小籤：免費線上塔羅抽牌、今日籤詩、生命靈數計算、夢境解析與星座每日運勢，不用註冊、不限次數。">
 <style>body{font-family:system-ui,"Noto Sans TC",sans-serif;background:#14102a;color:#f3efff;margin:0}main{max-width:760px;margin:auto;padding:20px}h1{font-size:2rem}.card{background:#221a45;border:1px solid #4a3a8a;border-radius:16px;padding:18px;margin:16px 0}button{background:#f5c451;color:#241a00;border:0;border-radius:999px;padding:10px 20px;font-size:1rem;cursor:pointer}input,select{padding:10px;border-radius:10px;border:1px solid #6b57b8;background:#171233;color:#fff;font-size:1rem}.result{white-space:pre-wrap;line-height:1.8;margin-top:12px}.small{color:#bdb2e8;font-size:.9rem;line-height:1.7}</style></head>
 <body><main>
-<h1>🔮 Runemoon Oracle 玄日小籤</h1><p>每天一分鐘，抽一張牌、看一支籤。免費、不用註冊、不限次數。</p>
+<h1>🔮 Runemoon Oracle 玄日小籤</h1><p>每天一分鐘，抽一張牌、看一支籤。免費、不用註冊・每日限測一次、不限次數。</p>
 
 <section class="card"><h2>🃏 塔羅抽一張</h2><p class="small">在心裡想一個問題，點按鈕抽牌（22 張大阿爾克納，正逆位隨機）。</p>
-<button onclick="drawTarot()">抽牌</button><div class="result" id="tarot"></div></section>
+<button onclick="dailyOnce('tarot',drawTarot,'tarot')">抽牌</button><div class="result" id="tarot"></div></section>
 
 <section class="card"><h2>ᚱ 盧恩符文抽一枚</h2><p class="small">北歐 Elder Futhark 24 符文，默想問題後抽一枚。</p>
-<button onclick="drawRune()">抽符文</button><div class="result" id="rune"></div></section>
+<button onclick="dailyOnce('rune',drawRune,'rune')">抽符文</button><div class="result" id="rune"></div></section>
 <section class="card"><h2>🎋 今日籤詩</h2><p class="small">依日期產生，同一天同一支籤，適合分享給朋友。</p>
-<button onclick="dailyFortune()">看今日籤</button><div class="result" id="fortune"></div></section>
+<button onclick="dailyOnce('fortune',dailyFortune,'fortune')">看今日籤</button><div class="result" id="fortune"></div></section>
 
 <section class="card"><h2>🔢 生命靈數</h2><input type="date" id="bday"> <button onclick="lifeNumber()">計算</button>
 <div class="result" id="life"></div></section>
@@ -19,7 +19,7 @@
 <section class="card"><h2>🌙 夢境解析</h2><input id="dream" placeholder="輸入夢到的東西，如：蛇、掉牙、考試"> <button onclick="dreamSearch()">查詢</button>
 <div class="result" id="dreamR"></div></section>
 
-<section class="card"><h2>⭐ 星座今日運勢</h2><select id="sign"></select> <button onclick="signLuck()">查看</button>
+<section class="card"><h2>⭐ 星座今日運勢</h2><select id="sign"></select> <button onclick="dailyOnce('sign',signLuck,'signR')">查看</button>
 <div class="result" id="signR"></div></section>
 
 <p class="small">本站內容屬傳統文化與娛樂性質，結果僅供參考與自我反思，不能取代醫療、財務、法律等專業建議，也請勿用於重大人生決定。若感到持續焦慮或低落，請尋求專業協助。</p>
@@ -31,6 +31,9 @@ function drawTarot(){const i=Math.floor(Math.random()*22),rev=Math.random()<.35;
 document.getElementById('tarot').textContent=`你抽到：${n}${rev?'（逆位）':'（正位）'}\n${rev?'逆位提醒：這股能量目前受阻或過頭，'+m+'——先調整節奏，別硬衝。':m+'。'}\n（娛樂參考，決定還是你自己做。）`;}
 const RUNES=[["ᚠ","Fehu","財富與流動，資源正在循環"],["ᚢ","Uruz","力量與健康，原始的生命力"],["ᚦ","Thurisaz","防衛與突破，先守再攻"],["ᚨ","Ansuz","訊息與溝通，留意聽到的話"],["ᚱ","Raidho","旅程與節奏，往對的方向移動"],["ᚲ","Kenaz","火炬與洞見，答案逐漸清晰"],["ᚷ","Gebo","禮物與交換，關係中的平衡"],["ᚹ","Wunjo","喜悅與和諧，好事值得慶祝"],["ᚺ","Hagalaz","冰雹與考驗，風暴後是清理"],["ᚾ","Nauthiz","需求與限制，學會等待"],["ᛁ","Isa","冰與停滯，先凍結再決定"],["ᛃ","Jera","收穫與循環，耐心會有結果"],["ᛇ","Eihwaz","堅韌與轉化，撐過去就升級"],["ᛈ","Perthro","命運與秘密，未知正在揭曉"],["ᛉ","Algiz","守護與直覺，相信警覺"],["ᛊ","Sowilo","太陽與勝利，能量全開"],["ᛏ","Tiwaz","勇氣與正義，為對的事站出來"],["ᛒ","Berkano","新生與滋養，溫柔地開始"],["ᛖ","Ehwaz","夥伴與信任，合作帶來進展"],["ᛗ","Mannaz","自我與社群，看見彼此"],["ᛚ","Laguz","水與直覺，順流而行"],["ᛜ","Ingwaz","孕育與完成，內在的種子"],["ᛞ","Dagaz","黎明與突破，新的一天"],["ᛟ","Othala","家與傳承，根基與歸屬"]];
 function drawRune(){const r=RUNES[Math.floor(Math.random()*24)];document.getElementById('rune').textContent=`你抽到 ${r[0]} ${r[1]}\n${r[2]}。\n（娛樂與自我反思參考。）`;}
+
+// 每日一次（本裝置）：塔羅/盧恩/今日籤/星座運勢
+function dailyOnce(key,fn,elId){const today=new Date().toLocaleDateString('en-CA');const k='runemoon_'+key+'_'+today;const saved=localStorage.getItem(k);const el=document.getElementById(elId);if(saved){el.textContent=saved+"\n\n（今天已測過，明天再來抽新的 🌙）";return;}fn();localStorage.setItem(k,el.textContent);}
 const FORTUNES=[["上上籤","雲開見月","困擾已久的事出現轉機，適合主動出擊。"],["上籤","順水行舟","借力使力，跟對的人合作事半功倍。"],["中上籤","穩中求進","不求快，求穩；今天適合整理與規劃。"],["中籤","守得雲開","先守後攻，耐心等待時機。"],["中下籤","謹言慎行","今天少說多聽，重要決定延後一天。"],["下籤","韜光養晦","低調沉澱，補充能量，明天再戰。"]];
 function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 function dailyFortune(){const d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();const f=FORTUNES[seed(key)%FORTUNES.length];
