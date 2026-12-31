@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Runemoon Oracle 玄日小籤｜免費塔羅抽牌・生命靈數・夢境解析・每日運勢</title>
+<title>Runemoon Oracle 玄日小籤｜免費盧恩符文・塔羅抽牌・生命靈數・夢境解析・每日運勢</title>
 <meta name="description" content="Runemoon Oracle 玄日小籤：免費線上塔羅抽牌、今日籤詩、生命靈數計算、夢境解析與星座每日運勢，不用註冊、不限次數。">
 <style>body{font-family:system-ui,"Noto Sans TC",sans-serif;background:#14102a;color:#f3efff;margin:0}main{max-width:760px;margin:auto;padding:20px}h1{font-size:2rem}.card{background:#221a45;border:1px solid #4a3a8a;border-radius:16px;padding:18px;margin:16px 0}button{background:#f5c451;color:#241a00;border:0;border-radius:999px;padding:10px 20px;font-size:1rem;cursor:pointer}input,select{padding:10px;border-radius:10px;border:1px solid #6b57b8;background:#171233;color:#fff;font-size:1rem}.result{white-space:pre-wrap;line-height:1.8;margin-top:12px}.small{color:#bdb2e8;font-size:.9rem;line-height:1.7}</style></head>
 <body><main>
@@ -8,6 +8,8 @@
 <section class="card"><h2>🃏 塔羅抽一張</h2><p class="small">在心裡想一個問題，點按鈕抽牌（22 張大阿爾克納，正逆位隨機）。</p>
 <button onclick="drawTarot()">抽牌</button><div class="result" id="tarot"></div></section>
 
+<section class="card"><h2>ᚱ 盧恩符文抽一枚</h2><p class="small">北歐 Elder Futhark 24 符文，默想問題後抽一枚。</p>
+<button onclick="drawRune()">抽符文</button><div class="result" id="rune"></div></section>
 <section class="card"><h2>🎋 今日籤詩</h2><p class="small">依日期產生，同一天同一支籤，適合分享給朋友。</p>
 <button onclick="dailyFortune()">看今日籤</button><div class="result" id="fortune"></div></section>
 
@@ -27,6 +29,8 @@
 const TAROT=[["愚者","新的開始、冒險、保持好奇"],["魔術師","行動力與資源俱足，把想法落地"],["女祭司","傾聽直覺，答案在安靜處"],["皇后","滋養與豐盛，照顧好自己"],["皇帝","建立秩序與界線"],["教皇","尋求傳統智慧或前輩建議"],["戀人","選擇與價值觀的對齊"],["戰車","意志堅定，往前衝"],["力量","溫柔而堅定，以柔克剛"],["隱者","獨處沉澱，向內找答案"],["命運之輪","轉機將至，順勢而為"],["正義","公平與因果，誠實面對"],["倒吊人","換個角度看，暫停也是前進"],["死神","結束與重生，放下舊的"],["節制","平衡與耐心，慢慢來"],["惡魔","留意執著與誘惑"],["高塔","突發變化，打破重建"],["星星","希望與療癒，值得期待"],["月亮","不安與幻象，先別急著下結論"],["太陽","明朗與活力，好消息"],["審判","覺醒與召喚，做出決定"],["世界","圓滿完成，邁向下一階段"]];
 function drawTarot(){const i=Math.floor(Math.random()*22),rev=Math.random()<.35;const[n,m]=TAROT[i];
 document.getElementById('tarot').textContent=`你抽到：${n}${rev?'（逆位）':'（正位）'}\n${rev?'逆位提醒：這股能量目前受阻或過頭，'+m+'——先調整節奏，別硬衝。':m+'。'}\n（娛樂參考，決定還是你自己做。）`;}
+const RUNES=[["ᚠ","Fehu","財富與流動，資源正在循環"],["ᚢ","Uruz","力量與健康，原始的生命力"],["ᚦ","Thurisaz","防衛與突破，先守再攻"],["ᚨ","Ansuz","訊息與溝通，留意聽到的話"],["ᚱ","Raidho","旅程與節奏，往對的方向移動"],["ᚲ","Kenaz","火炬與洞見，答案逐漸清晰"],["ᚷ","Gebo","禮物與交換，關係中的平衡"],["ᚹ","Wunjo","喜悅與和諧，好事值得慶祝"],["ᚺ","Hagalaz","冰雹與考驗，風暴後是清理"],["ᚾ","Nauthiz","需求與限制，學會等待"],["ᛁ","Isa","冰與停滯，先凍結再決定"],["ᛃ","Jera","收穫與循環，耐心會有結果"],["ᛇ","Eihwaz","堅韌與轉化，撐過去就升級"],["ᛈ","Perthro","命運與秘密，未知正在揭曉"],["ᛉ","Algiz","守護與直覺，相信警覺"],["ᛊ","Sowilo","太陽與勝利，能量全開"],["ᛏ","Tiwaz","勇氣與正義，為對的事站出來"],["ᛒ","Berkano","新生與滋養，溫柔地開始"],["ᛖ","Ehwaz","夥伴與信任，合作帶來進展"],["ᛗ","Mannaz","自我與社群，看見彼此"],["ᛚ","Laguz","水與直覺，順流而行"],["ᛜ","Ingwaz","孕育與完成，內在的種子"],["ᛞ","Dagaz","黎明與突破，新的一天"],["ᛟ","Othala","家與傳承，根基與歸屬"]];
+function drawRune(){const r=RUNES[Math.floor(Math.random()*24)];document.getElementById('rune').textContent=`你抽到 ${r[0]} ${r[1]}\n${r[2]}。\n（娛樂與自我反思參考。）`;}
 const FORTUNES=[["上上籤","雲開見月","困擾已久的事出現轉機，適合主動出擊。"],["上籤","順水行舟","借力使力，跟對的人合作事半功倍。"],["中上籤","穩中求進","不求快，求穩；今天適合整理與規劃。"],["中籤","守得雲開","先守後攻，耐心等待時機。"],["中下籤","謹言慎行","今天少說多聽，重要決定延後一天。"],["下籤","韜光養晦","低調沉澱，補充能量，明天再戰。"]];
 function seed(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 function dailyFortune(){const d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();const f=FORTUNES[seed(key)%FORTUNES.length];
